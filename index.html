@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Ashley 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Quicksand', sans-serif;
+    text-align: center;
+    overflow: hidden;
+    transition: background 1s ease;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(0); opacity:0;}
+    50% {opacity:1;}
+    100% {transform: translateY(-110vh); opacity:0;}
+}
+
+/* Cake */
+#cake {
+    font-size: 120px;
+    margin-top: 150px;
+    cursor: pointer;
+    transition: transform 0.4s;
+}
+
+#cake:hover {
+    transform: scale(1.15);
+}
+
+/* Content */
+#content {
+    display: none;
+    margin-top: 60px;
+}
+
+/* Animated header */
+#header {
+    font-family: 'Pacifico', cursive;
+    font-size: 50px;
+    animation: glow 2s ease-in-out infinite alternate;
+    margin-bottom: 40px;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff; }
+    to { text-shadow: 0 0 25px #ff69b4; }
+}
+
+/* Button */
+button {
+    padding: 15px 35px;
+    font-size: 20px;
+    border: none;
+    border-radius: 30px;
+    background: #ff8fab;
+    color: white;
+    cursor: pointer;
+    margin-bottom: 30px;
+}
+
+button:hover {
+    background: #ff5d8f;
+}
+
+/* Message box */
+#messageBox {
+    margin: 0 auto;
+    font-size: 40px;
+    max-width: 90%;
+    min-height: 250px;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.3);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    line-height: 1.3;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease;
+}
+#messageBox.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Final Page */
+#finalPage {
+    display: none;
+    font-family: 'Pacifico', cursive;
+    font-size: 80px;
+    color: white;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ff8fab;
+}
+</style>
+</head>
+<body id="body">
+
+<div id="cake" onclick="openCake()">🎂</div>
+
+<div id="content">
+    <div id="header">Happy Birthday, Ashley 💖</div>
+    <button onclick="nextMessage()">Click here love 💕</button>
+    <div id="messageBox"></div>
+</div>
+
+<div id="finalPage">Happy Birthday Love!</div>
+
+<script>
+let messages = [
+"Happy birthdayyyy Loveeee, today’s all about you. 🎉💖",
+"You make life so much better just by being in it. 🌸",
+"I’m lucky I get to celebrate your birthday with me. 💕",
+"No matter what, I’ll always be by your side. 🤍",
+"You’re my favorite person, hands down. 🥰",
+"Another year older, but still the one I’ll always choose. 💘",
+"You make ordinary days feel special love, imagine what today will be. ✨",
+"I’ll always have your back, through everything. 💞",
+"You’re the best gift life ever gave me. 🎁💖",
+"I love how we get to grow together, that little kulitan and asaran. 😌💕",
+"Here’s to more laughs, more adventures, and more bardagulan. 😂🌸",
+"My promise is simple: I’m here, always. 🤍✨",
+"That's all, I love you so much, not so good in coding but I hope napasaya kita! 💕"
+];
+
+let pastelColors = [
+"linear-gradient(135deg, #ffd6e0, #ffb6c1)",
+"linear-gradient(135deg, #d0f4de, #a8e6cf)",
+"linear-gradient(135deg, #fef9c3, #fff0b3)",
+"linear-gradient(135deg, #e4c1f9, #d7bdeff)",
+"linear-gradient(135deg, #cde7ff, #a0d4ff)",
+"linear-gradient(135deg, #ffc8dd, #ffb3c6)",
+"linear-gradient(135deg, #f1c0e8, #e8b0f3)",
+"linear-gradient(135deg, #d9f0ff, #b0e0ff)",
+"linear-gradient(135deg, #ffdfd3, #ffc1a6)",
+"linear-gradient(135deg, #e2f0cb, #c8e6a9)",
+"linear-gradient(135deg, #fde2ff, #fbcfff)",
+"linear-gradient(135deg, #caffbf, #a1f5a1)",
+"linear-gradient(135deg, #ffd1dc, #ff8fab)" // Page 13
+];
+
+let current = 0;
+let typing = false;
+
+function openCake() {
+    document.getElementById("cake").style.display = "none";
+    document.getElementById("content").style.display = "block";
+    createHearts();
+}
+
+function nextMessage() {
+    if (typing) return;
+    if(current < messages.length){
+        document.getElementById("body").style.background = pastelColors[current];
+        typeWriter(messages[current]);
+        current++;
+        if(current === messages.length){ 
+            // After last message, delay 4 seconds then show final page
+            setTimeout(showFinalPage, 4000);
+        }
+    }
+}
+
+function typeWriter(text) {
+    typing = true;
+    let i = 0;
+    let speed = 40;
+    let box = document.getElementById("messageBox");
+    box.innerHTML = "";
+    box.classList.remove("show");
+
+    function typingEffect() {
+        if (i < text.length) {
+            box.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typingEffect, speed);
+        } else {
+            box.classList.add("show");
+            typing = false;
+        }
+    }
+    typingEffect();
+}
+
+function showFinalPage() {
+    document.getElementById("content").style.display = "none";
+    document.getElementById("finalPage").style.display = "flex";
+}
+
+// Floating hearts
+function createHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 6000);
+    }, 500);
+}
+</script>
+</body>
+</html>
